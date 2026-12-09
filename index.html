@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Révis CGRH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7285">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{background:#fbf6e9;color:#222;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:#0b7285;color:#fff;padding:16px 14px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:1.3rem}header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+main{padding:14px;max-width:640px;margin:0 auto}
+h2{font-size:1.15rem;margin:18px 0 8px}h3{font-size:1rem;margin:14px 0 6px}
+.bar{background:#e7dfc8;border-radius:99px;height:14px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#e8590c;border-radius:99px}
+.card{display:block;width:100%;text-align:left;background:#fff;border:0;border-left:8px solid var(--c);border-radius:16px;padding:14px;margin:8px 0;font:inherit;min-height:56px;box-shadow:0 1px 4px #0002}
+.card b{display:block}.card small{color:#666}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:2px 12px;font-size:.85rem}
+.back,.tab,.rev,.flip,.ans,.again{font:inherit;border:0;cursor:pointer}
+.back{background:#fff;border-radius:99px;padding:10px 16px;min-height:44px;margin:0 0 8px;box-shadow:0 1px 3px #0002}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;background:#fff;border-radius:99px;padding:10px 16px;min-height:44px;white-space:nowrap}
+.tab.on{background:var(--c);color:#fff}
+.box{background:#fff;border-radius:16px;padding:12px;margin:10px 0}
+.formula{border:2px dashed var(--c);border-radius:14px;padding:10px;background:#fff;font-weight:600;text-align:center}
+.keep{background:#fff3e0;border:2px solid #e8590c;border-radius:16px;padding:10px 14px;margin:14px 0}
+.tw{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{border:1px solid #d9d2bd;padding:6px;text-align:left;vertical-align:top}th{background:var(--c);color:#fff}
+svg{width:100%;height:auto;display:block;margin:8px 0;max-width:100%}
+.q{background:#fff;border-radius:16px;padding:12px;margin:10px 0}
+.ans{display:block;width:100%;text-align:left;background:#f3ede0;border-radius:12px;padding:12px;margin:6px 0;min-height:48px;color:#222}
+.ans.ok{background:#2f9e44;color:#fff}.ans.ko{background:#d62828;color:#fff}
+.ex{display:none;margin-top:8px;font-size:.9rem;background:#eef6f8;border-radius:10px;padding:8px}.q.done .ex{display:block}
+.rev{background:#e8590c;color:#fff;border-radius:12px;padding:12px;min-height:48px;width:100%}
+.corr{display:none;background:#eef6f8;border-radius:10px;padding:8px;margin-top:8px;font-size:.92rem}.corr.on{display:block}
+.flip{display:block;width:100%;min-height:96px;background:#fff;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 4px #0002;text-align:center;font-size:1rem;color:#222}
+.flip.on{background:#0b7285;color:#fff}
+.score{font-weight:700;text-align:center;margin:12px 0}
+details{background:#fff;border-radius:14px;padding:10px;margin:14px 0;font-size:.9rem}
+footer{text-align:center;color:#777;font-size:.85rem;padding:18px 10px}
+</style>
+</head>
+<body>
+<header><h1>CGRH · Collaboration à la GRH</h1><p>BTS SAM · 1ʳᵉ année</p></header>
+<main id="app"></main>
+<footer>Révisions BTS · Lycée Cassin · Strasbourg</footer>
+<script>
+const THEMES=[{id:"a",name:"Attirer et recruter",color:"#0b7285"},{id:"b",name:"Intégrer et fidéliser",color:"#d9480f"}];
+const CH=[
+{id:"c1",theme:"a",title:"Valoriser la marque employeur",
+intro:"Une entreprise cherche à séduire les candidats comme elle séduit des clients : elle soigne sa réputation d'employeur. Cette démarche s'appelle la marque employeur. Elle sert à garder les salariés en place et à attirer les meilleurs profils face à la concurrence.",
+secs:[
+{t:"Les trois dimensions",svg:{k:"flow",items:["Identité : ce que l'entreprise est","Image : ce qu'en pensent ses salariés","Réputation : ce que dit le public"]},
+ table:{h:["Dimension","Qui la perçoit","Contenu"],r:[["Identité","L'organisation","Culture, valeurs, activité, missions, engagements"],["Image","Les salariés (interne)","Perception du personnel, travaillée par la communication"],["Réputation","Le public (externe)","Opinions diffusées par les médias sociaux : l'e-réputation"]]},
+ formula:"Marque employeur = identité + image + réputation, avec une communication cohérente en interne et en externe"},
+{t:"Leviers et acteurs",svg:{k:"flow",items:["Contenus variés, réguliers, utiles","Espace carrière à jour","Médias sociaux et avis des salariés","Ambassadeurs et community manager"]},
+ table:{h:["Levier / acteur","Exemple","Effet attendu"],r:[["Contenus","Vidéos métiers, quiz, conseils de candidature","Visibilité, partage viral"],["Espace carrière","Offres à jour, témoignages","Attractivité auprès des candidats"],["Médias sociaux","Pages, notation par les salariés","Diffusion et crédibilité"],["Ambassadeurs","Salariés, stagiaires, anciens","Recommandation spontanée"],["Community manager","Veille et animation en ligne","Maîtrise de l'e-réputation, prévention du bad buzz"]]}}],
+retenir:["La marque employeur vise à fidéliser les salariés et à attirer des talents.","Elle repose sur l'identité, l'image interne et la réputation externe.","L'e-réputation est l'opinion des internautes : l'entreprise ne la contrôle pas totalement.","Un bon contenu est varié, régulier, segmenté, utile et partageable.","Les salariés ambassadeurs et le community manager portent la marque."],
+cas:{org:"Biscuiterie Vallée d'Or (entreprise fictive, 140 salariés, Alsace)",
+ docs:[{t:"Document 1 – Situation",txt:"Il y a un an, la biscuiterie a lancé une rubrique « Nos métiers » avec des portraits vidéo de salariés et un jeu-concours sur ses réseaux. La direction veut mesurer l'effet de ces actions et envisage de recruter un community manager."},
+ {t:"Document 2 – Chiffres clés",h:["Année","Effectif moyen","Départs","Candidatures"],r:[["2024","140","21","85"],["2025","140","14","130"]]}],
+ svg:{k:"bars",items:[["Turnover 2024 (%)",15],["Turnover 2025 (%)",10]]},
+ qs:[{pts:2,q:"Calculez le taux de rotation du personnel en 2024 et en 2025.",a:"Taux de rotation = départs ÷ effectif moyen × 100. 2024 : 21 ÷ 140 × 100 = 15 %. 2025 : 14 ÷ 140 × 100 = 10 %."},
+ {pts:3,q:"Calculez l'évolution du nombre de candidatures et commentez.",a:"(130 − 85) ÷ 85 × 100 ≈ +52,9 % (45 candidatures de plus). L'entreprise est plus attractive et son turnover baisse : les actions de valorisation semblent efficaces."},
+ {pts:4,q:"Proposez deux actions pour renforcer la marque employeur et justifiez-les.",a:"Exemples : (1) inciter les salariés à noter l'entreprise et partager les contenus : leur avis est jugé plus crédible qu'un discours officiel ; (2) nommer un community manager pour surveiller l'e-réputation, répondre aux critiques et éviter un bad buzz. On peut aussi segmenter les contenus (alternants, jeunes diplômés)."}]},
+qcm:[
+{q:"Quelle dimension désigne la perception qu'ont les salariés de leur employeur ?",o:["L'identité","L'image interne","La réputation","Le chiffre d'affaires"],c:1,e:"L'image est interne ; la réputation est externe ; l'identité décrit ce qu'est l'organisation."},
+{q:"Qu'est-ce que l'e-réputation ?",o:["Le nombre de salariés connectés","Le budget publicitaire","L'opinion des internautes sur l'organisation","Le site de vente en ligne"],c:2,e:"C'est l'image perçue sur Internet, qui échappe en partie à l'entreprise."},
+{q:"Quel objectif interne vise la marque employeur ?",o:["Hausser les prix","Réduire les effectifs","Supprimer des services","Faire baisser le turnover"],c:3,e:"Fédérer les équipes et les fidéliser réduit les départs."},
+{q:"Quel est le rôle du community manager ?",o:["Surveiller et promouvoir l'e-réputation sur les réseaux","Calculer la paie","Négocier avec les syndicats","Rédiger les contrats"],c:0,e:"Il anime les réseaux, traite les critiques et prévient le bad buzz."},
+{q:"Quel contenu est le plus efficace pour séduire des alternants ?",o:["Un texte unique pour tous","Un contenu ciblé et utile pour eux","Une annonce jamais mise à jour","Un communiqué financier"],c:1,e:"Un contenu segmenté et utile répond aux attentes de sa cible."},
+{q:"Pourquoi les avis de salariés pèsent-ils sur les candidats ?",o:["Ils sont payés par l'entreprise","Ils sont obligatoires","Ils paraissent plus crédibles qu'un discours officiel","Ils remplacent le CV"],c:2,e:"Les candidats se fient davantage aux témoignages qu'à la publicité."}],
+vf:[{s:"L'entreprise contrôle totalement sa réputation.",v:false,e:"Faux : la réputation dépend de l'opinion publique, diffusée très vite par les réseaux."},
+{s:"Un salarié satisfait peut devenir un ambassadeur.",v:true,e:"Vrai : il recommande son employeur dans son réseau."},
+{s:"Un contenu efficace s'adresse à tous de la même façon.",v:false,e:"Faux : il doit être segmenté selon les cibles."},
+{s:"L'espace carrière doit être mis à jour régulièrement.",v:true,e:"Vrai : offres publiées et retirées à temps, contenus attractifs."},
+{s:"Le community manager aide à traiter les critiques en ligne.",v:true,e:"Vrai : il fait remonter et traite les critiques pour éviter le bad buzz."}],
+fc:[["Marque employeur","Image attractive de l'entreprise en tant qu'employeur, pour fidéliser et attirer."],["Identité","Ce qui constitue l'organisation : culture, valeurs, missions."],["Image interne","Perception de l'entreprise par ses salariés."],["E-réputation","Opinion des internautes sur l'organisation, visible en ligne."],["Ambassadeur","Salarié qui recommande et promeut son employeur."],["Community manager","Animateur des réseaux, garant de l'image en ligne."]]},
+
+{id:"c2",theme:"a",title:"Le recrutement à l'ère du digital",
+intro:"Recruter, c'est trouver la bonne personne, au bon endroit, au bon moment. En amont, la GEPP aide à anticiper les besoins : on prévoit, on analyse l'existant, puis on ajuste. Internet a transformé la recherche et la sélection des candidats.",
+secs:[
+{t:"Les quatre étapes",svg:{k:"flow",items:["Expression du besoin","Recherche de candidats","Présélection (CV, lettres)","Sélection (entretiens, tests)"]},
+ table:{h:["Étape","Objet","Outils"],r:[["Besoin","Analyser et définir le poste","Fiche de poste, profil de poste"],["Recherche","Élargir le vivier (sourcing)","Presse, France Travail, APEC, cooptation, sites d'offres, réseaux"],["Présélection","Premier tri selon des critères","Étude des CV et des lettres"],["Sélection","Choisir le candidat","Entretien (individuel ou collectif), tests d'aptitudes, de mise en situation, de personnalité"]]},
+ formula:"Coût par entretien = coût du canal ÷ nombre d'entretiens obtenus"},
+{t:"Enjeux et e-recrutement",svg:{k:"flow",items:["Enjeu financier : coûts directs et indirects","Enjeu social : équipe et marque employeur","Enjeu stratégique : compétences adaptées"]},
+ table:{h:["Outil du e-recrutement","Intérêt"],r:[["Réseaux sociaux","Toucher des candidats variés"],["Sites d'offres, CVthèques","Constituer un vivier"],["Logiciels de recrutement","Tri assisté, recrutement prédictif"],["Visioconférence","Entretiens à distance"],["Business games","Évaluer en situation ludique"]]}}],
+retenir:["La GEPP se résume en trois temps : anticiper, analyser, ajuster.","Le processus compte quatre étapes : besoin, recherche, présélection, sélection.","Les canaux traditionnels restent utiles, mais le digital domine.","Le recrutement présente des enjeux financiers, sociaux et stratégiques.","Le e-recrutement utilise les TIC pour chercher, présélectionner et sélectionner."],
+cas:{org:"Cabinet Horizon Conseil (entreprise fictive, 35 salariés)",
+ docs:[{t:"Document 1 – Situation",txt:"Le cabinet cherche un(e) assistant(e) administratif(ve). Le poste est défini ; la responsable RH a testé trois canaux pendant un mois et a relevé les résultats ci-dessous."},
+ {t:"Document 2 – Résultats par canal",h:["Canal","Coût (€)","Candidatures","Entretiens"],r:[["Site d'offres","480","60","8"],["Réseau professionnel","120","25","6"],["Cooptation (prime)","150","5","3"]]}],
+ svg:{k:"bars",items:[["Candidatures : site",60],["Candidatures : réseau",25],["Candidatures : cooptation",5]]},
+ qs:[{pts:2,q:"Calculez le coût total, le nombre total de candidatures et d'entretiens.",a:"Coût : 480 + 120 + 150 = 750 €. Candidatures : 60 + 25 + 5 = 90. Entretiens : 8 + 6 + 3 = 17."},
+ {pts:3,q:"Calculez le coût par entretien de chaque canal.",a:"Site : 480 ÷ 8 = 60 €. Réseau : 120 ÷ 6 = 20 €. Cooptation : 150 ÷ 3 = 50 €."},
+ {pts:4,q:"Calculez le taux de passage en entretien de chaque canal, puis recommandez un canal.",a:"Site : 8 ÷ 60 ≈ 13,3 %. Réseau : 6 ÷ 25 = 24 %. Cooptation : 3 ÷ 5 = 60 %. Le réseau professionnel est le moins cher par entretien (20 €) ; la cooptation est la plus sélective. On recommande le réseau professionnel, complété par la cooptation. Les candidats retenus passeront ensuite par la sélection (entretiens, tests)."}]},
+qcm:[
+{q:"Que signifie la démarche « anticiper, analyser, ajuster » ?",o:["Recruter, former, licencier","Payer, contrôler, sanctionner","Informer, convoquer, intégrer","La GEPP"],c:3,e:"La GEPP prévoit les besoins, analyse les ressources et ajuste."},
+{q:"Quel document est produit à l'étape du besoin ?",o:["La fiche de poste","Le contrat de travail","Le bulletin de paie","Le registre du personnel"],c:0,e:"La fiche de poste et le profil découlent de l'analyse du besoin."},
+{q:"En quoi consiste la présélection ?",o:["Fixer le salaire","Trier les candidatures selon des critères liés au poste","Signer le contrat","Accueillir le salarié"],c:1,e:"On élimine les profils qui ne correspondent pas avant les entretiens."},
+{q:"Qu'est-ce que la cooptation ?",o:["Une annonce dans la presse","Un test de personnalité","La recommandation d'un candidat par un salarié","Un entretien collectif"],c:2,e:"Un salarié propose une personne de son réseau."},
+{q:"À quelles phases les TIC interviennent-elles dans le e-recrutement ?",o:["Recherche, présélection, sélection","Intégration seulement","Paie seulement","Contrat seulement"],c:0,e:"Les TIC servent trois phases : recherche, présélection et sélection."},
+{q:"Quel est un enjeu stratégique du recrutement ?",o:["Le prix de l'annonce","Le temps de tutorat","L'ambiance du jour","Disposer des compétences adaptées, surtout aux fonctions-clés"],c:3,e:"Les résultats de l'entreprise dépendent de la qualité des recrutements."}],
+vf:[{s:"Le recrutement interne suit d'autres étapes que l'externe.",v:false,e:"Faux : interne ou externe, il comporte les mêmes quatre étapes."},
+{s:"Les méthodes traditionnelles de recherche ont disparu.",v:false,e:"Faux : presse, France Travail ou candidatures spontanées restent efficaces."},
+{s:"L'entretien collectif peut révéler des comportements de leader.",v:true,e:"Vrai : il fait gagner du temps et montre les attitudes en groupe."},
+{s:"Les coûts de recrutement se limitent au prix de l'annonce.",v:false,e:"Faux : il existe aussi des coûts indirects (temps passé, tutorat)."},
+{s:"Une CVthèque sert à constituer un vivier de candidats.",v:true,e:"Vrai : c'est un outil de sourcing."}],
+fc:[["GEPP","Gestion anticipative des emplois et des compétences : anticiper, analyser, ajuster."],["Fiche de poste","Document décrivant le poste à pourvoir."],["Sourcing","Constitution d'un vivier de candidatures."],["Cooptation","Recommandation d'un candidat par un salarié."],["E-recrutement","Recrutement utilisant les technologies de l'information et de la communication."],["Présélection","Premier tri des candidatures sur critères."]]},
+
+{id:"c3",theme:"b",title:"Participer à l'intégration",
+intro:"Une fois le candidat choisi, il faut l'embaucher en règle puis l'accueillir. Un mauvais accueil explique beaucoup de dysfonctionnements. Un parcours d'intégration réussi, qui commence avant l'arrivée, rend le salarié efficace et durablement impliqué.",
+secs:[
+{t:"Les formalités d'embauche",svg:{k:"flow",items:["DPAE envoyée à l'Urssaf ou à la MSA","Contrat ou lettre d'embauche","Visite d'information et de prévention","Registre unique du personnel"]},
+ table:{h:["Formalité","À retenir"],r:[["DPAE","Déclaration unique ; au plus tôt 8 jours avant l'embauche ; l'Urssaf retransmet aux organismes"],["Contrat","Contrat de travail ou lettre d'embauche"],["Santé","Service de santé au travail, visite d'information et de prévention"],["Protection sociale","Retraite complémentaire et complémentaire santé"],["Registre","Registre unique du personnel, tenu à jour"]]},
+ formula:"DPAE : une seule démarche remplace plusieurs demandes d'affiliation"},
+{t:"Le parcours d'intégration",svg:{k:"flow",items:["Avant : poste prêt, annonce, mission","Jour J : tuteur, documents, visite","Premier semestre : points réguliers","Fin d'essai : bilan commun"]},
+ table:{h:["Moment","Actions"],r:[["Avant l'arrivée","Poste opérationnel, planning des premiers jours, annonce interne, lettre de mission"],["Jour de l'arrivée","Accueil par un tuteur, présentation, livret d'accueil, règlement intérieur, organigramme, visite"],["Premier semestre","Rapport d'étonnement, rencontres régulières"],["Fin de période d'essai","Bilan des impressions de chacun"]]}},
+{t:"Les enjeux de l'intégration",svg:{k:"bars",items:[["Taux de départ avant intégration (%)",30],["Taux de départ après intégration (%)",20]]},
+ table:{h:["Pour l'entreprise","Pour le salarié"],r:[["Meilleure adhésion aux valeurs","Meilleur engagement"],["Baisse du turnover","Sentiment d'appartenance"],["Attractivité et marque employeur","Moins d'anxiété"]]},
+ formula:"Taux de départ des nouveaux = départs avant 12 mois ÷ embauches × 100"}],
+retenir:["La DPAE regroupe plusieurs formalités en une seule déclaration.","L'intégration démarre avant l'arrivée du salarié.","Le tuteur accueille le nouvel arrivant et lui remet les documents clés.","Le rapport d'étonnement valorise le regard neuf du salarié.","Un bilan clôt la période d'essai ; l'onboarding est une intégration digitalisée."],
+cas:{org:"Maison Lumio (entreprise fictive, 60 salariés, décoration)",
+ docs:[{t:"Document 1 – Situation",txt:"En 2026, l'entreprise a mis en place un parcours d'accueil : tuteur désigné, livret d'accueil, point à un mois et rapport d'étonnement. Elle veut mesurer l'effet sur les départs des nouveaux embauchés."},
+ {t:"Document 2 – Chiffres clés",h:["Année","Embauches","Départs < 12 mois","Coût d'un remplacement (€)"],r:[["2025 (avant)","20","6","4 500"],["2026 (après)","25","5","4 500"]]}],
+ svg:{k:"bars",items:[["Coût de remplacement 2025 (k€)",27],["Coût de remplacement 2026 (k€)",22.5]]},
+ qs:[{pts:2,q:"Calculez le taux de départ des nouveaux embauchés en 2025 et en 2026.",a:"2025 : 6 ÷ 20 × 100 = 30 %. 2026 : 5 ÷ 25 × 100 = 20 %."},
+ {pts:3,q:"Calculez le coût de remplacement lié à ces départs pour chaque année.",a:"2025 : 6 × 4 500 = 27 000 €. 2026 : 5 × 4 500 = 22 500 €, soit 4 500 € de moins malgré plus d'embauches."},
+ {pts:4,q:"Citez deux actions à mener avant l'arrivée d'un salarié et deux bénéfices d'une bonne intégration (un par partie).",a:"Avant l'arrivée : préparer un poste opérationnel, planifier les premiers jours, annoncer l'arrivée, rédiger la lettre de mission. Bénéfices : pour l'entreprise, baisse du turnover ; pour le salarié, sentiment d'appartenance ou moins d'anxiété."}]},
+qcm:[
+{q:"À qui la DPAE est-elle adressée ?",o:["À l'inspection du travail","À la mairie","À l'Urssaf ou à la MSA","Au tribunal"],c:2,e:"L'Urssaf (ou la MSA) retransmet ensuite aux organismes concernés."},
+{q:"Que désigne l'onboarding ?",o:["Un contrat à durée déterminée","Un entretien annuel","Un test d'aptitude","L'intégration digitalisée du nouveau salarié"],c:3,e:"C'est le processus d'intégration lorsqu'il est numérique."},
+{q:"Que précise la lettre de mission ?",o:["Les missions, objectifs, moyens et résultats attendus","Le bilan comptable","Les congés payés","Le règlement intérieur"],c:0,e:"Elle cadre le travail du nouvel arrivant."},
+{q:"À quoi sert le rapport d'étonnement ?",o:["À calculer la paie","À relever les observations du nouvel arrivant pour améliorer l'entreprise","À sanctionner","À clore le contrat"],c:1,e:"On capitalise sur son regard neuf."},
+{q:"Quels documents remet-on le jour de l'arrivée ?",o:["Le bilan annuel","La liste des candidats refusés","Les bulletins des collègues","Le livret d'accueil et le règlement intérieur"],c:3,e:"S'y ajoutent contrat, organigramme et fiche de poste."},
+{q:"Quel est un bénéfice d'une bonne intégration pour l'entreprise ?",o:["Une baisse du turnover","Une hausse des coûts","Moins de communication","La fin du tutorat"],c:0,e:"Un salarié bien intégré reste plus longtemps."}],
+vf:[{s:"La DPAE peut être envoyée jusqu'à 8 jours avant l'embauche.",v:true,e:"Vrai : elle est adressée au plus tôt 8 jours avant."},
+{s:"Le registre unique du personnel est facultatif.",v:false,e:"Faux : l'employeur doit l'ouvrir et le tenir à jour."},
+{s:"L'intégration commence avant l'arrivée du salarié.",v:true,e:"Vrai : poste, annonce et lettre de mission se préparent en amont."},
+{s:"Le tuteur n'a pas besoin d'être préparé à son rôle.",v:false,e:"Faux : il doit être préparé à l'avance."},
+{s:"Un bilan est réalisé à la fin de la période d'essai.",v:true,e:"Vrai : chacun exprime ses impressions sur la collaboration."}],
+fc:[["DPAE","Déclaration préalable à l'embauche, adressée à l'Urssaf ou à la MSA."],["Onboarding","Intégration digitalisée d'un nouveau salarié."],["Tuteur","Personne dédiée à l'accueil du nouvel arrivant."],["Lettre de mission","Document fixant missions, objectifs, moyens et résultats attendus."],["Rapport d'étonnement","Observations du nouvel arrivant, sources d'amélioration."],["Livret d'accueil","Document remis le jour J présentant l'entreprise."]]}
+];
+
+/* ---------- moteur ---------- */
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const TABS=["Cours","Cas BAC","QCM","Vrai / Faux","Flashcards"];
+let cur=null,tab=0,P={},ST={};
+try{P=JSON.parse(localStorage.getItem("cgrh_prog")||"{}")}catch(e){P={}}
+const save=()=>{try{localStorage.setItem("cgrh_prog",JSON.stringify(P))}catch(e){}};
+const done=c=>!!(P[c.id]&&P[c.id].qcm&&P[c.id].vf&&P[c.id].fc);
+const col=c=>THEMES.find(t=>t.id===c.theme).color;
+const st=()=>ST[cur.id]||(ST[cur.id]={qcm:{},vf:{},fc:{}});
+
+function svg(s,c){
+ if(s.k==="flow"){const n=s.items.length;let o=`<svg viewBox="0 0 320 ${n*44}" role="img" aria-label="Schéma">`;
+  s.items.forEach((t,i)=>{const y=4+i*44;o+=`<rect x="6" y="${y}" width="308" height="32" rx="10" fill="${c}" opacity=".13"/><circle cx="26" cy="${y+16}" r="12" fill="${c}"/><text x="26" y="${y+20}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">${i+1}</text><text x="46" y="${y+20}" font-size="12" fill="#222">${esc(t)}</text>`;
+  if(i<n-1)o+=`<path d="M160 ${y+34} v6 m-4-3 l4 3 l4-3" stroke="${c}" stroke-width="2" fill="none"/>`});return o+"</svg>"}
+ const m=Math.max(...s.items.map(x=>x[1]));let o=`<svg viewBox="0 0 320 ${s.items.length*42+6}" role="img" aria-label="Graphique">`;
+ s.items.forEach((x,i)=>{const y=4+i*42,w=Math.round(x[1]/m*220);o+=`<text x="6" y="${y+12}" font-size="12" fill="#222">${esc(x[0])}</text><rect x="6" y="${y+18}" width="${w}" height="16" rx="6" fill="${c}"/><text x="${w+12}" y="${y+31}" font-size="12" font-weight="700" fill="#222">${x[1]}</text>`});return o+"</svg>"}
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${r.map(l=>`<tr>${l.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+
+function home(){cur=null;const n=CH.filter(done).length,pc=Math.round(n/CH.length*100);
+ let h=`<div class="box"><b>Ma progression : ${n}/${CH.length} chapitres validés</b><div class="bar"><i style="width:${pc}%"></i></div><small>Un chapitre est validé quand QCM, vrai / faux et flashcards sont terminés.</small></div>
+ <details><summary><b>Installer l'appli sur mon téléphone</b></summary><p><b>Android (Chrome)</b> : menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p><p><b>iPhone (Safari)</b> : bouton Partager, puis « Sur l'écran d'accueil ». Ensuite, l'appli marche sans connexion.</p></details>`;
+ THEMES.forEach(t=>{h+=`<h2 style="color:${t.color}">${t.name}</h2>`;CH.filter(c=>c.theme===t.id).forEach(c=>{h+=`<button class="card" data-ch="${c.id}" style="--c:${t.color}"><b>${esc(c.title)}</b><small>${done(c)?"✓ Validé":"À réviser"} · 5 onglets</small></button>`})});
+ $("#app").innerHTML=h}
+
+function chapter(){const c=cur,k=col(c);let h=`<div style="--c:${k}"><button class="back" data-act="home">← Accueil</button><h2 style="margin-top:0">${esc(c.title)}</h2><div class="tabs">${TABS.map((t,i)=>`<button class="tab${i===tab?" on":""}" data-t="${i}">${t}</button>`).join("")}</div>`;
+ if(tab===0){h+=`<p>${esc(c.intro)}</p>`;c.secs.forEach(s=>{h+=`<h3>${esc(s.t)}</h3><div class="box">${svg(s.svg,k)}${tbl(s.table.h,s.table.r)}${s.formula?`<div class="formula" style="margin-top:10px">${esc(s.formula)}</div>`:""}</div>`});h+=`<div class="keep"><b>À retenir</b><ol>${c.retenir.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`}
+ if(tab===1){const a=c.cas;h+=`<p><span class="tag">${esc(a.org)}</span></p>`;a.docs.forEach(d=>{h+=`<div class="box"><b>${esc(d.t)}</b>${d.txt?`<p>${esc(d.txt)}</p>`:tbl(d.h,d.r)}</div>`});h+=`<div class="box">${svg(a.svg,k)}</div>`;
+  a.qs.forEach((q,i)=>{h+=`<div class="box"><b>Question ${i+1} (${q.pts} pts)</b><p>${esc(q.q)}</p><button class="rev">Voir la correction</button><div class="corr">${esc(q.a)}</div></div>`});h+=`<p><small>Total : ${a.qs.reduce((s,q)=>s+q.pts,0)} points</small></p>`}
+ if(tab===2||tab===3){const kind=tab===2?"qcm":"vf",list=tab===2?c.qcm:c.vf;
+  list.forEach((q,i)=>{const o=tab===2?q.o:["Vrai","Faux"];h+=`<div class="q" data-k="${kind}" data-i="${i}"><b>${i+1}. ${esc(tab===2?q.q:q.s)}</b>${o.map(x=>`<button class="ans">${esc(x)}</button>`).join("")}<div class="ex">${esc(q.e)}</div></div>`});h+=`<div class="score" id="score"></div>`}
+ if(tab===4){c.fc.forEach((f,i)=>{h+=`<button class="flip" data-i="${i}"><b>${esc(f[0])}</b><br><small>Touchez pour voir la définition</small></button>`});h+=`<div class="score" id="score"></div>`}
+ $("#app").innerHTML=h+"</div>";
+ document.querySelectorAll(".q").forEach(q=>{const s=st()[q.dataset.k][q.dataset.i];if(s!=null)mark(q,s)});
+ document.querySelectorAll(".flip").forEach(b=>{if(st().fc[b.dataset.i])flipView(b,true)});score()}
+
+const right=q=>q.dataset.k==="qcm"?cur.qcm[q.dataset.i].c:(cur.vf[q.dataset.i].v?0:1);
+function mark(q,i){const r=right(q);q.querySelectorAll(".ans").forEach((b,j)=>{b.disabled=true;if(j===r)b.classList.add("ok");else if(j===i)b.classList.add("ko")});q.classList.add("done")}
+function flipView(b,on){const f=cur.fc[b.dataset.i];b.classList.toggle("on",on);b.innerHTML=on?`<b>${esc(f[0])}</b><br>${esc(f[1])}`:`<b>${esc(f[0])}</b><br><small>Touchez pour voir la définition</small>`}
+function score(){const e=$("#score");if(!e)return;const s=st();
+ if(tab===2){const n=Object.keys(s.qcm).length;if(n===cur.qcm.length){const ok=cur.qcm.filter((q,i)=>s.qcm[i]===q.c).length;e.textContent=`Score final : ${ok} / ${cur.qcm.length}`;P[cur.id]=P[cur.id]||{};P[cur.id].qcm=1;save()}else e.textContent=`${n} / ${cur.qcm.length} répondues`}
+ if(tab===3){const n=Object.keys(s.vf).length;if(n===cur.vf.length){const ok=cur.vf.filter((q,i)=>s.vf[i]===(q.v?0:1)).length;e.textContent=`Score : ${ok} / ${cur.vf.length}`;P[cur.id]=P[cur.id]||{};P[cur.id].vf=1;save()}else e.textContent=`${n} / ${cur.vf.length} répondues`}
+ if(tab===4){const n=Object.keys(s.fc).length;e.textContent=`${n} / ${cur.fc.length} cartes retournées`;if(n===cur.fc.length){P[cur.id]=P[cur.id]||{};P[cur.id].fc=1;save()}}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("ans")){const q=b.closest(".q"),i=[...q.querySelectorAll(".ans")].indexOf(b),s=st()[q.dataset.k];if(s[q.dataset.i]!=null)return;s[q.dataset.i]=i;mark(q,i);score()}
+ else if(b.classList.contains("flip")){const s=st().fc,on=!b.classList.contains("on");flipView(b,on);s[b.dataset.i]=1;score()}
+ else if(b.classList.contains("rev")){b.nextElementSibling.classList.toggle("on")}
+ else if(b.classList.contains("tab")){tab=+b.dataset.t;chapter()}
+ else if(b.classList.contains("card")){cur=CH.find(c=>c.id===b.dataset.ch);tab=0;chapter();scrollTo(0,0)}
+ else if(b.classList.contains("back")){home()}});
+home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
