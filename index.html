@@ -149,7 +149,7 @@ fc:[["DPAE","Déclaration préalable à l'embauche, adressée à l'Urssaf ou à 
 
 /* ---------- moteur ---------- */
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const TABS=["Cours","Cas BAC","QCM","Vrai / Faux","Flashcards"];
+const TABS=["Cours","Cas BTS","QCM","Vrai / Faux","Flashcards"];
 let cur=null,tab=0,P={},ST={};
 try{P=JSON.parse(localStorage.getItem("cgrh_prog")||"{}")}catch(e){P={}}
 const save=()=>{try{localStorage.setItem("cgrh_prog",JSON.stringify(P))}catch(e){}};
